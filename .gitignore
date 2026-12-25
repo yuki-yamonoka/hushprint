@@ -1,0 +1,7 @@
+denoiseprint
+build/*
+!build/.keep
+tests/sig/
+tests/rec/
+tests/mine/
+*.wav

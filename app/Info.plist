@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key><string>en</string>
+	<key>CFBundleExecutable</key><string>Hushprint</string>
+	<key>CFBundleIconFile</key><string>Hushprint</string>
+	<key>CFBundleIdentifier</key><string>tech.troid.hushprint</string>
+	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+	<key>CFBundleName</key><string>Hushprint</string>
+	<key>CFBundleDisplayName</key><string>Hushprint</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>1.0.1</string>
+	<key>CFBundleVersion</key><string>1</string>
+	<key>LSMinimumSystemVersion</key><string>12.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.music</string>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSPrincipalClass</key><string>NSApplication</string>
+	<key>NSSupportsAutomaticGraphicsSwitching</key><true/>
+	<key>SUFeedURL</key><string>https://github.com/yuki-yamonoka/hushprint/releases/download/updates/appcast.xml</string>
+	<key>SUPublicEDKey</key><string>IGGgGl9bnO+tE/Iw46r221HK9zN9FhDI1xwNQMf3oJY=</string>
+	<key>SUEnableAutomaticChecks</key><true/>
+	<key>NSHumanReadableCopyright</key><string>AGPL-3.0 licence.</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key><string>Audio file</string>
+			<key>CFBundleTypeRole</key><string>Viewer</string>
+			<key>LSHandlerRank</key><string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array><string>public.audio</string></array>
+		</dict>
+	</array>
+</dict>
+</plist>
