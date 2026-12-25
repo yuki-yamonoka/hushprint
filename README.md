@@ -2,7 +2,7 @@
 
 Download: the dmg is in the [latest release](https://github.com/yuki-yamonoka/hushprint/releases/latest), and also at [skoland.tech/software/hushprint](https://skoland.tech/software/hushprint/). Installed copies update themselves from the `updates` release, which holds the update feed (`appcast.xml`).
 
-**Hushprint** is a Mac app (Apple silicon and Intel, macOS 12 or later) for removing steady noise such as hiss, hum, fan and room noise from a recording. Its command-line tool (the `denoiseprint` command) is the same engine. Both use one shared C core (`src/dp_core.c`), so with the same settings they write byte-identical files.
+**Hushprint** is a Mac app (Apple silicon and Intel, macOS 12 or later) for removing steady noise such as hiss, hum, fan and room noise from a recording. Its command-line tool (the `hushprint` command) is the same engine. Both use one shared C core (`src/dp_core.c`), so with the same settings they write byte-identical files.
 
 ## Hushprint (the app)
 
@@ -27,26 +27,26 @@ A command-line noise remover for macOS on Apple silicon and Intel (one universal
 ## Usage
 
 ```
-denoiseprint [options] INPUT OUTPUT.wav
+hushprint [options] INPUT OUTPUT.wav
 ```
 
 INPUT can be a WAV file on any system. On macOS it can also be mp3, m4a/AAC, AIFF, FLAC, CAF, or anything else Core Audio reads. OUTPUT is always WAV (24-bit by default).
 
 ```
 # noise print from seconds 0 to 1.5 of the same file (best results)
-denoiseprint -n 0-1.5 interview.m4a interview-clean.wav
+hushprint -n 0-1.5 interview.m4a interview-clean.wav
 
 # noise print from a separate recording of the room / tape hiss / fan
-denoiseprint -N roomtone.wav take3.wav take3-clean.wav
+hushprint -N roomtone.wav take3.wav take3-clean.wav
 
 # automatic noise estimate (quietest 10 % of the file); fine if the file has pauses
-denoiseprint lecture.mp3 lecture-clean.wav
+hushprint lecture.mp3 lecture-clean.wav
 
 # stronger: 20 dB of reduction, slightly more sensitive
-denoiseprint -n 0-2 -r 20 -s 60 in.wav out.wav
+hushprint -n 0-2 -r 20 -s 60 in.wav out.wav
 
 # hear what is being removed
-denoiseprint -n 0-2 --inverse in.wav removed.wav
+hushprint -n 0-2 --inverse in.wav removed.wav
 ```
 
 Main options:
@@ -97,7 +97,7 @@ What is not matched:
 
 ```
 make                 # native build (Linux: WAV only)
-make universal       # macOS universal2 binary in build/denoiseprint (arm64 + x86_64)
+make universal       # macOS universal2 binary in build/hushprint (arm64 + x86_64)
 make app             # the Hushprint app, build/Hushprint.app
 ```
 

@@ -1,5 +1,5 @@
 /*
- * denoiseprint - command-line front end of the noise-print spectral denoiser.
+ * hushprint - command-line front end of the noise-print spectral denoiser.
  * The engine is in dp_core.c and is shared with the Hushprint app, so both give the same output.
  *
  * Copyright (C) 2026 the Hushprint authors. AGPL-3.0 licence, see LICENSE.
@@ -16,8 +16,8 @@
 static void usage(void)
 {
     fprintf(stderr,
-"denoiseprint " VERSION " - noise-print spectral denoiser\n\n"
-"usage: denoiseprint [options] INPUT OUTPUT.wav\n\n"
+"hushprint " VERSION " - noise-print spectral denoiser\n\n"
+"usage: hushprint [options] INPUT OUTPUT.wav\n\n"
 "  INPUT is a WAV file (16/24/32-bit PCM or 32-bit float); on macOS also mp3, m4a/aac,\n"
 "  aiff, flac, caf and anything else Core Audio can read. OUTPUT is always WAV.\n\n"
 "noise print (pick one; default: automatic estimate from the quietest frames)\n"
@@ -57,7 +57,7 @@ int main(int argc, char **argv)
         const char *a = argv[i];
 #define NEXT (i + 1 < argc ? argv[++i] : (fprintf(stderr, "missing value for %s\n", a), exit(2), ""))
         if (!strcmp(a, "-h") || !strcmp(a, "--help")) { usage(); return 0; }
-        else if (!strcmp(a, "--version")) { printf("denoiseprint %s\n", VERSION); return 0; }
+        else if (!strcmp(a, "--version")) { printf("hushprint %s\n", VERSION); return 0; }
         else if (!strcmp(a, "-n") || !strcmp(a, "--noise")) {
             const char *v = NEXT; if (sscanf(v, "%lf-%lf", &P.noise_t0, &P.noise_t1) != 2 || P.noise_t1 <= P.noise_t0) { fprintf(stderr, "bad --noise range '%s' (use START-END in seconds)\n", v); return 2; }
             P.noise_mode = DP_NOISE_RANGE;

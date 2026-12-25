@@ -1,5 +1,5 @@
 // Hushprint - a noise-print noise remover for macOS. One window: waveform, noise print, controls,
-// A/B preview, spectrum, export. The DSP is dp_core.c, the same code as the denoiseprint command line tool.
+// A/B preview, spectrum, export. The DSP is dp_core.c, the same code as the hushprint command line tool.
 // Copyright (C) 2026 the Hushprint authors. AGPL-3.0 licence, see LICENSE.
 #import <Cocoa/Cocoa.h>
 #import <AVFoundation/AVFoundation.h>

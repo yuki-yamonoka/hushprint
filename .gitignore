@@ -1,4 +1,4 @@
-denoiseprint
+/hushprint
 build/*
 !build/.keep
 tests/sig/

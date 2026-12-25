@@ -1,4 +1,4 @@
-# denoiseprint + Hushprint - build
+# Hushprint - build (command-line tool and app)
 #   make            command-line tool, native build (Linux or macOS)
 #   make universal  macOS universal2 command-line tool (arm64 + x86_64), needs Xcode command line tools
 #   make app        macOS universal2 app build/Hushprint.app (needs Xcode command line tools)
@@ -7,7 +7,7 @@ CC ?= cc
 # no fused multiply-add, so arm64 and x86_64 compute the same numbers
 CFLAGS ?= -O2 -Wall -Wextra -std=c99 -D_DEFAULT_SOURCE -ffp-contract=off
 CORE = src/dp_core.c src/audio_io.c
-SRC = src/denoiseprint.c $(CORE)
+SRC = src/hushprint.c $(CORE)
 HDR = src/audio_io.h src/dp_core.h src/tuning.h
 UNAME := $(shell uname -s)
 ifeq ($(UNAME),Darwin)
@@ -29,15 +29,15 @@ SPARKLE_FW = $(SPARKLE)/Sparkle.xcframework/macos-arm64_x86_64
 # Sparkle 2.10 needs macOS 12
 APP_MIN = 12.0
 
-denoiseprint: $(SRC) $(HDR)
+hushprint: $(SRC) $(HDR)
 	$(CC) $(CFLAGS) -o $@ $(SRC) $(LIBS)
 
 universal: $(SRC) $(HDR)
 	mkdir -p build
-	clang $(CFLAGS) -arch arm64 -mmacosx-version-min=11.0 -o build/denoiseprint-arm64 $(SRC) $(LIBS)
-	clang $(CFLAGS) -arch x86_64 -mmacosx-version-min=10.13 -o build/denoiseprint-x86_64 $(SRC) $(LIBS)
-	lipo -create -output build/denoiseprint build/denoiseprint-arm64 build/denoiseprint-x86_64
-	lipo -info build/denoiseprint
+	clang $(CFLAGS) -arch arm64 -mmacosx-version-min=11.0 -o build/hushprint-arm64 $(SRC) $(LIBS)
+	clang $(CFLAGS) -arch x86_64 -mmacosx-version-min=10.13 -o build/hushprint-x86_64 $(SRC) $(LIBS)
+	lipo -create -output build/hushprint build/hushprint-arm64 build/hushprint-x86_64
+	lipo -info build/hushprint
 
 $(SPARKLE)/bin/generate_appcast:
 	rm -rf $(SPARKLE) && mkdir -p $(SPARKLE)
@@ -72,7 +72,7 @@ app: $(APPSRC) $(CORE) $(HDR) app/Info.plist app/icon-1024.png sparkle
 	lipo -info $(APP)/Contents/MacOS/Hushprint
 
 clean:
-	rm -rf denoiseprint build/denoiseprint* build/obj build/Hushprint.app build/Hushprint.iconset
+	rm -rf hushprint build/hushprint* build/obj build/Hushprint.app build/Hushprint.iconset
 .PHONY: universal app sparkle clean
 print-sparkle:
 	@echo $(SPARKLE)

@@ -1,6 +1,6 @@
 #!/bin/sh
-# compare.sh BIN : run denoiseprint with settings matching each ACL2016 run, analyse both, print a table
-T=$(cd "$(dirname "$0")" && pwd); B=${1:-$T/../denoiseprint}
+# compare.sh BIN : run hushprint with settings matching each ACL2016 run, analyse both, print a table
+T=$(cd "$(dirname "$0")" && pwd); B=${1:-$T/../hushprint}
 # needs: sig/ (python3 gen.py sig && python3 comp.py sig), rec/ with the reference denoiser outputs
 # (Wm12.wav etc., not included), and PY = a python3 with numpy
 cd "$T" || exit 1; mkdir -p mine

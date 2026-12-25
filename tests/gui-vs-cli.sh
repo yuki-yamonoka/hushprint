@@ -1,6 +1,6 @@
 #!/bin/sh
 # gui-vs-cli.sh APP CLI DIR : export through the Hushprint app's own export path (driven by its --hp-* test
-# steps) and through the denoiseprint command line tool with the same settings, on both architectures,
+# steps) and through the hushprint command line tool with the same settings, on both architectures,
 # and compare the files byte for byte. DIR holds the test inputs. Runs on a Mac in a GUI session.
 APP=${1:?app}; CLI=${2:?cli}; D=${3:?dir}
 BIN="$APP/Contents/MacOS/Hushprint"
